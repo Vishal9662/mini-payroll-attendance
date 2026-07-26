@@ -3,9 +3,6 @@
 Production-oriented SaaS MVP for employee management, attendance, leave, and payroll.
 
 ## Live URL
-
-> Use free hosting (no credit card): see [FREE_DEPLOY.md](./FREE_DEPLOY.md)
-
 - **App:** _Vercel URL after deploy_
 - **API health:** _Render/Koyeb URL_/api/health
 - **GitHub:** https://github.com/Vishal9662/mini-payroll-attendance
@@ -133,42 +130,6 @@ Default: `daysInMonth=30`, `overtimeMultiplier=1.5`.
 | POST | `/api/payroll/calculate` | Auth | Calculate with body |
 | GET | `/api/payroll/employee/{id}?year=&month=` | Auth | Calculate via query |
 
-### Sample requests
-
-```bash
-# Login
-curl -X POST http://localhost:8080/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"admin@payroll.local","password":"Admin@123"}'
-
-# Create employee
-curl -X POST http://localhost:8080/api/employees \
-  -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Riya Shah","email":"riya@payroll.local","password":"Welcome@123","role":"WFH","salaryType":"MONTHLY","salaryAmount":50000,"systemRole":"EMPLOYEE"}'
-
-# Mark attendance
-curl -X POST http://localhost:8080/api/attendance \
-  -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" \
-  -d '{"employeeId":2,"date":"2026-07-01","status":"PRESENT","overtimeHours":2}'
-
-# Payroll
-curl "http://localhost:8080/api/payroll/employee/2?year=2026&month=7" \
-  -H "Authorization: Bearer <TOKEN>"
-```
-
-## Local Setup (Docker — recommended)
-
-Prerequisites: Docker Desktop.
-
-```bash
-docker compose up --build
-```
-
-- Frontend: http://localhost:4200
-- Backend: http://localhost:8080
-- MySQL: localhost:3307 (`payroll` / `payroll` / `payroll_db`)
 
 ### Seed users
 
@@ -177,34 +138,6 @@ docker compose up --build
 | admin@payroll.local | Admin@123 | ADMIN |
 | alex@payroll.local | Employee@123 | EMPLOYEE |
 
-## Local Setup (without Docker for frontend)
-
-1. Start only DB + backend:
-
-```bash
-docker compose up --build db backend
-```
-
-2. Run Angular:
-
-```bash
-cd frontend
-npm install
-npm start
-```
-
-Frontend uses `http://localhost:8080/api` in development.
-
-## Environment Variables
-
-| Variable | Default | Purpose |
-|----------|---------|---------|
-| `DATABASE_URL` | `jdbc:mysql://localhost:3306/payroll_db?...` | JDBC URL |
-| `DATABASE_USERNAME` | `payroll` | DB user |
-| `DATABASE_PASSWORD` | `payroll` | DB password |
-| `JWT_SECRET` | (dev default) | HS256 signing key |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:4200,...` | Allowed frontends |
-| `API_URL` | `http://localhost:8080/api` | Frontend build-time API base |
 
 ## Architecture Decisions
 
@@ -228,18 +161,3 @@ frontend/    Angular UI
 docker-compose.yml
 README.md
 ```
-
-## Deployment Notes
-
-### Option A — Cloudflare Tunnel (quick public demo)
-With the stack running locally:
-
-```bash
-docker compose up --build -d
-cloudflared tunnel --url http://localhost:8088
-```
-
-The gateway (`:8088`) serves the Angular app and proxies `/api` to Spring Boot, so one public URL covers UI + API.
-
-
-Blueprint starter: `render.yaml`
