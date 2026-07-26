@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "buildCommand": "node scripts/set-api-url.js && npm run build -- --configuration=production",
+  "outputDirectory": "dist/frontend",
+  "framework": null,
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

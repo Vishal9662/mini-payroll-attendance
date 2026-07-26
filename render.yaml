@@ -1,13 +1,7 @@
-# Render Blueprint — PayLedger (Java 17 + Angular 15 + PostgreSQL)
-# https://dashboard.render.com/blueprints
+# Free-tier friendly blueprint: API only (NO Render database = avoids card prompt)
+# Database: use Neon free Postgres (https://neon.tech) — set env vars manually.
 #
-# After first deploy, Live App = https://payledger-web.onrender.com
-
-databases:
-  - name: payledger-db
-    plan: free
-    databaseName: payroll_db
-    user: payroll
+# Prefer following FREE_DEPLOY.md (Neon + Render Web Service + Vercel).
 
 services:
   - type: web
@@ -19,27 +13,12 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: SPRING_DATASOURCE_URL
-        fromDatabase:
-          name: payledger-db
-          property: connectionString
+        sync: false
       - key: SPRING_DATASOURCE_USERNAME
-        fromDatabase:
-          name: payledger-db
-          property: user
+        sync: false
       - key: SPRING_DATASOURCE_PASSWORD
-        fromDatabase:
-          name: payledger-db
-          property: password
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ALLOWED_ORIGINS
-        value: https://payledger-web.onrender.com
-
-  - type: web
-    name: payledger-web
-    runtime: docker
-    plan: free
-    rootDir: frontend
-    dockerfilePath: ./Dockerfile.full
-    dockerBuildArgs:
-      API_URL: https://payledger-api.onrender.com/api
+        sync: false

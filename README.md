@@ -4,8 +4,10 @@ Production-oriented SaaS MVP for employee management, attendance, leave, and pay
 
 ## Live URL
 
-- **App:** https://payledger-web.onrender.com
-- **API health:** https://payledger-api.onrender.com/api/health
+> Use free hosting (no credit card): see [FREE_DEPLOY.md](./FREE_DEPLOY.md)
+
+- **App:** _Vercel URL after deploy_
+- **API health:** _Render/Koyeb URL_/api/health
 - **GitHub:** https://github.com/Vishal9662/mini-payroll-attendance
 - **Local (dev only):** http://localhost:8088
 
