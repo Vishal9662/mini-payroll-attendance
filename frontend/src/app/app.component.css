@@ -1,0 +1,89 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #12352c 0%, #0d241e 100%);
+  color: #edf5f1;
+  padding: 1.4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.brand {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  padding: 0.2rem 0.55rem;
+}
+
+nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+nav a {
+  color: rgba(237, 245, 241, 0.78);
+  text-decoration: none;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+nav a:hover,
+nav a.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.user-box {
+  margin-top: auto;
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+
+.user-box strong {
+  display: block;
+}
+
+.user-box small {
+  color: rgba(237, 245, 241, 0.7);
+}
+
+.user-box button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  background: #2a8f6d;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.content {
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at top right, rgba(47, 150, 110, 0.08), transparent 28%),
+    linear-gradient(180deg, #f4f8f6 0%, #eef3f0 100%);
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    gap: 0.8rem;
+  }
+
+  nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

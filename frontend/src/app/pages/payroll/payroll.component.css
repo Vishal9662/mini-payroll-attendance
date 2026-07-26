@@ -1,0 +1,20 @@
+.page { display: grid; gap: 1.25rem; }
+.page-head h1 { margin: 0; font-family: 'Sora', sans-serif; font-size: 1.8rem; }
+.page-head p { margin: 0.35rem 0 0; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; align-items: end; }
+.form-grid h2, .breakdown h2 { margin: 0 0 0.4rem; font-size: 1.05rem; font-family: 'Sora', sans-serif; }
+.form-grid h2 { grid-column: 1 / -1; }
+label { display: grid; gap: 0.3rem; font-size: 0.85rem; font-weight: 600; }
+input, select, button { font: inherit; }
+input, select { border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.75rem; background: #fff; }
+button { border: 0; border-radius: 10px; padding: 0.7rem 1rem; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+.formula { margin: 0 0 1rem; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; }
+.stats > div { background: #f3f8f5; border-radius: 12px; padding: 0.9rem; display: grid; gap: 0.35rem; }
+.stats span { color: var(--muted); font-size: 0.8rem; }
+.stats strong { font-size: 1.05rem; }
+.total { background: #1f6b52 !important; color: #fff; }
+.total span { color: rgba(255,255,255,0.8); }
+.banner { margin: 0; padding: 0.7rem 0.9rem; border-radius: 10px; }
+.banner.error { background: #fde8e8; color: #8f1f1f; }

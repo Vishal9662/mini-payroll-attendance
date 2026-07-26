@@ -1,0 +1,38 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Payroll</h1>
+      <p>Salary breakdown with overtime included.</p>
+    </div>
+  </header>
+
+  <p class="banner error" *ngIf="error">{{ error }}</p>
+
+  <form class="panel form-grid" (ngSubmit)="calculate()">
+    <h2>Calculate</h2>
+    <label>
+      Employee
+      <select [(ngModel)]="employeeId" name="employeeId">
+        <option *ngFor="let e of employees" [ngValue]="e.id">{{ e.name }}</option>
+      </select>
+    </label>
+    <label>Year <input type="number" [(ngModel)]="year" name="year" min="2000" max="2100" required /></label>
+    <label>Month <input type="number" [(ngModel)]="month" name="month" min="1" max="12" required /></label>
+    <button type="submit">Generate breakdown</button>
+  </form>
+
+  <div class="panel breakdown" *ngIf="result as p">
+    <h2>{{ p.employeeName }} — {{ p.month }}/{{ p.year }}</h2>
+    <p class="formula">{{ p.formula }}</p>
+    <div class="stats">
+      <div><span>Present days</span><strong>{{ p.presentDays }}</strong></div>
+      <div><span>Absent days</span><strong>{{ p.absentDays }}</strong></div>
+      <div><span>Overtime hours</span><strong>{{ p.overtimeHours }}</strong></div>
+      <div><span>Salary type</span><strong>{{ p.salaryType }}</strong></div>
+      <div><span>Configured amount</span><strong>{{ p.salaryAmount | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+      <div><span>Base pay</span><strong>{{ p.basePay | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+      <div><span>Overtime pay</span><strong>{{ p.overtimePay | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+      <div class="total"><span>Total pay</span><strong>{{ p.totalPay | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+    </div>
+  </div>
+</section>

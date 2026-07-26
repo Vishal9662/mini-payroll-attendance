@@ -1,0 +1,40 @@
+# Render Blueprint — deploy frontend + backend + MySQL
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: payledger-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromService:
+          type: pserv
+          name: payledger-db
+          property: connectionString
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+  - type: web
+    name: payledger-web
+    runtime: docker
+    plan: free
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: API_URL
+        sync: false
+
+databases:
+  - name: payledger-db
+    plan: free
+    databaseName: payroll_db
+    user: payroll

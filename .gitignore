@@ -1,0 +1,22 @@
+# Root
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.env
+*.log
+
+# Backend
+backend/target/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Docker
+postgres_data/
+mysql_data/
+
+# Local leftovers
+frontend-old/

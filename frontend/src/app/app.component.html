@@ -1,0 +1,27 @@
+<ng-container *ngIf="auth.isLoggedIn(); else publicOutlet">
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">PayLedger</div>
+      <nav>
+        <a routerLink="/employees" routerLinkActive="active">Employees</a>
+        <a routerLink="/attendance" routerLinkActive="active">Attendance</a>
+        <a routerLink="/leave" routerLinkActive="active">Leave</a>
+        <a routerLink="/payroll" routerLinkActive="active">Payroll</a>
+      </nav>
+      <div class="user-box">
+        <div>
+          <strong>{{ user?.name }}</strong>
+          <small>{{ user?.systemRole }}</small>
+        </div>
+        <button type="button" (click)="auth.logout()">Sign out</button>
+      </div>
+    </aside>
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-container>
+
+<ng-template #publicOutlet>
+  <router-outlet></router-outlet>
+</ng-template>

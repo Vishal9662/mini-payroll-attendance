@@ -1,0 +1,67 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <h1>Employees</h1>
+      <p>People, work mode, and salary setup.</p>
+    </div>
+  </header>
+
+  <p class="banner error" *ngIf="error">{{ error }}</p>
+  <p class="banner ok" *ngIf="success">{{ success }}</p>
+
+  <form class="panel form-grid" *ngIf="auth.isAdmin()" (ngSubmit)="create()">
+    <h2>Add employee</h2>
+    <label>Name <input [(ngModel)]="name" name="name" required /></label>
+    <label>Email <input type="email" [(ngModel)]="email" name="email" required /></label>
+    <label>Password <input type="password" [(ngModel)]="password" name="password" required minlength="6" /></label>
+    <label>
+      Work mode
+      <select [(ngModel)]="role" name="role">
+        <option value="WFH">WFH</option>
+        <option value="OFFICE">Office</option>
+        <option value="ON_SITE">On-site</option>
+      </select>
+    </label>
+    <label>
+      Salary type
+      <select [(ngModel)]="salaryType" name="salaryType">
+        <option value="MONTHLY">Monthly</option>
+        <option value="DAILY">Daily</option>
+      </select>
+    </label>
+    <label>Salary amount <input type="number" [(ngModel)]="salaryAmount" name="salaryAmount" min="1" required /></label>
+    <label>
+      Access role
+      <select [(ngModel)]="systemRole" name="systemRole">
+        <option value="EMPLOYEE">Employee</option>
+        <option value="ADMIN">Admin</option>
+      </select>
+    </label>
+    <button type="submit">Create employee</button>
+  </form>
+
+  <div class="table-wrap panel">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Work mode</th>
+          <th>Salary</th>
+          <th>Access</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of employees">
+          <td>{{ e.id }}</td>
+          <td>{{ e.name }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.role }}</td>
+          <td>{{ e.salaryAmount | currency:'INR':'symbol':'1.0-2' }} / {{ e.salaryType }}</td>
+          <td>{{ e.systemRole }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
