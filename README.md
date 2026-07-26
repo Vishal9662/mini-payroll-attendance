@@ -3,8 +3,7 @@
 Production-oriented SaaS MVP for employee management, attendance, leave, and payroll.
 
 ## Live URL
-- **App:** _Vercel URL after deploy_
-- **API health:** _Render/Koyeb URL_/api/health
+- **App:** https://smilies-dennis-george-leeds.trycloudflare.com
 - **GitHub:** https://github.com/Vishal9662/mini-payroll-attendance
 - **Local (dev only):** http://localhost:8088
 
