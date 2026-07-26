@@ -13,7 +13,8 @@ That means you need:
 ## Part A — Put the project on GitHub
 
 ### 1. Create a repo on GitHub
-1. Go to https://github.com/new
+
+1. Go to [https://github.com/new](https://github.com/new)
 2. Name it e.g. `mini-payroll-attendance`
 3. Keep it **Public** (unless the assignment says private)
 4. Do **not** add README/license (project already has them)
@@ -32,9 +33,10 @@ git push -u origin main
 ```
 
 If Git asks you to login, use a GitHub Personal Access Token as the password:
-https://github.com/settings/tokens
+[https://github.com/settings/tokens](https://github.com/settings/tokens)
 
 ### 3. What you will share
+
 `https://github.com/<YOUR_USERNAME>/mini-payroll-attendance`
 
 ---
@@ -43,23 +45,25 @@ https://github.com/settings/tokens
 
 You will deploy **3 things**:
 
-| Piece | What it is |
-|-------|------------|
-| MySQL | Database |
-| Backend | Spring Boot API (Docker) |
+
+| Piece    | What it is                   |
+| -------- | ---------------------------- |
+| MySQL    | Database                     |
+| Backend  | Spring Boot API (Docker)     |
 | Frontend | Angular build (Docker/nginx) |
+
 
 ### Option 1 — Render (simple, free-ish)
 
-1. Create account: https://render.com  
-2. Create a **MySQL** database (or use a free external MySQL like Railway/Aiven and copy the JDBC URL)  
+1. Create account: [https://render.com](https://render.com)
+2. Create a **MySQL** database (or use a free external MySQL like Railway/Aiven and copy the JDBC URL)
 3. Create **Web Service** for backend:
-   - Connect your GitHub repo
-   - Root directory: `backend`
-   - Runtime: **Docker**
-   - Dockerfile path: `Dockerfile`
-   - Health check path: `/api/health`
-   - Environment variables:
+  - Connect your GitHub repo
+  - Root directory: `backend`
+  - Runtime: **Docker**
+  - Dockerfile path: `Dockerfile`
+  - Health check path: `/api/health`
+  - Environment variables:
 
 ```text
 DATABASE_URL=jdbc:mysql://<HOST>:3306/<DB>?useSSL=true&allowPublicKeyRetrieval=true&serverTimezone=UTC
@@ -69,26 +73,26 @@ JWT_SECRET=<long-random-secret-at-least-32-chars>
 CORS_ALLOWED_ORIGINS=https://<your-frontend-service>.onrender.com
 ```
 
-4. Create **Web Service** for frontend:
-   - Root directory: `frontend`
-   - Runtime: **Docker**
-   - Dockerfile path: `Dockerfile.full`
-   - Docker build arg:
+1. Create **Web Service** for frontend:
+  - Root directory: `frontend`
+  - Runtime: **Docker**
+  - Dockerfile path: `Dockerfile.full`
+  - Docker build arg:
 
 ```text
 API_URL=https://<your-backend-service>.onrender.com/api
 ```
 
-5. After both are live, update `README.md` Live URL section with the frontend URL.
+1. After both are live, update `README.md` Live URL section with the frontend URL.
 
 ### Option 2 — Railway (often easiest for full stack)
 
-1. Create account: https://railway.app  
-2. New Project → Deploy from GitHub repo  
-3. Add MySQL plugin  
-4. Deploy `backend` service (Dockerfile) and set DB env vars from MySQL plugin  
-5. Deploy `frontend` with `Dockerfile.full` and `API_URL` pointing to backend public URL  
-6. Generate public domains for both services  
+1. Create account: [https://railway.app](https://railway.app)
+2. New Project → Deploy from GitHub repo
+3. Add MySQL plugin
+4. Deploy `backend` service (Dockerfile) and set DB env vars from MySQL plugin
+5. Deploy `frontend` with `Dockerfile.full` and `API_URL` pointing to backend public URL
+6. Generate public domains for both services
 
 ---
 
@@ -126,3 +130,4 @@ Also make sure README Live URL matches the permanent links.
 - Free cloud services may **sleep** after idle time. First open can take 30–60 seconds — mention that in submission if needed.
 - Do **not** rely on `localhost` or Cloudflare quick tunnels for final submission.
 - Keep demo passwords in README (assignment evaluation expects them).
+

@@ -1,5 +1,14 @@
-# Render Blueprint — deploy frontend + backend + MySQL
-# https://render.com/docs/blueprint-spec
+# Render Blueprint — PayLedger (Java 17 + Angular 15 + PostgreSQL)
+# https://dashboard.render.com/blueprints
+#
+# After first deploy, Live App = https://payledger-web.onrender.com
+
+databases:
+  - name: payledger-db
+    plan: free
+    databaseName: payroll_db
+    user: payroll
+
 services:
   - type: web
     name: payledger-api
@@ -9,32 +18,28 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: DATABASE_URL
-        fromService:
-          type: pserv
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
           name: payledger-db
           property: connectionString
-      - key: DATABASE_USERNAME
-        sync: false
-      - key: DATABASE_PASSWORD
-        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: payledger-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: payledger-db
+          property: password
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ALLOWED_ORIGINS
-        sync: false
+        value: https://payledger-web.onrender.com
 
   - type: web
     name: payledger-web
     runtime: docker
     plan: free
     rootDir: frontend
-    dockerfilePath: ./Dockerfile
-    envVars:
-      - key: API_URL
-        sync: false
-
-databases:
-  - name: payledger-db
-    plan: free
-    databaseName: payroll_db
-    user: payroll
+    dockerfilePath: ./Dockerfile.full
+    dockerBuildArgs:
+      API_URL: https://payledger-api.onrender.com/api

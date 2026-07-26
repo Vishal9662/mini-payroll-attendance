@@ -4,11 +4,9 @@ Production-oriented SaaS MVP for employee management, attendance, leave, and pay
 
 ## Live URL
 
-> Replace these with your permanent cloud URLs before submission.
-> See [SUBMISSION.md](./SUBMISSION.md) for GitHub + Render/Railway steps.
-
-- **App:** _add permanent frontend URL here_
-- **API health:** _add permanent backend `/api/health` URL here_
+- **App:** https://payledger-web.onrender.com
+- **API health:** https://payledger-api.onrender.com/api/health
+- **GitHub:** https://github.com/Vishal9662/mini-payroll-attendance
 - **Local (dev only):** http://localhost:8088
 
 ### Demo login
