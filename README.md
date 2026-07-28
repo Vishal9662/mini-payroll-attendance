@@ -3,9 +3,8 @@
 Production-oriented SaaS MVP for employee management, attendance, leave, and payroll.
 
 ## Live URL
-- **App:** https://smilies-dennis-george-leeds.trycloudflare.com
+- **App:** https://friendly-barnacle-vj95x5x9rwpcw5v6-4200.app.github.dev/login
 - **GitHub:** https://github.com/Vishal9662/mini-payroll-attendance
-- **Local (dev only):** http://localhost:8088
 
 ### Demo login
 | Email | Password | Role |
@@ -22,20 +21,87 @@ Production-oriented SaaS MVP for employee management, attendance, leave, and pay
 | Database | MySQL 8.4 |
 | Packaging | Docker + Docker Compose |
 
+## Local Setup Instructions
+
+### Prerequisites
+
+- Java 17+
+- Node.js 18+
+- Angular CLI 15+
+- Docker Desktop
+- Docker Compose
+
+### Run Using Docker Compose (Recommended)
+
+Clone repository:
+
+```bash
+git clone https://github.com/Vishal9662/mini-payroll-attendance.git
+
+cd mini-payroll-attendance
+
+Start application:
+
+docker compose up --build
+
+Application URLs:
+
+Frontend:
+http://localhost
+
+Backend API:
+http://localhost:8080/api
+
+Database:
+MySQL container exposed internally through Docker Compose
+
+Run Without Docker
+Backend:
+cd backend
+./mvnw spring-boot:run
+
+Frontend:
+cd frontend
+npm install
+ng serve
+http://localhost:4200
+```
+
 ## Architecture
 
 ```
-Browser (Angular)
-    |  HTTPS / JWT
-Spring Boot REST API
-    |  JDBC
-MySQL
+                 Browser
+                    |
+                    HTTPS
+                    |
+              Nginx Gateway
+                    |
+        +-----------+-----------+
+        |                       |
+ Angular Static Files      Spring Boot API
+                                |
+                              JPA/Hibernate
+                                |
+                              MySQL
 ```
 
 - **Stateless API** secured with JWT bearer tokens
 - **Role-based access**: `ADMIN` vs `EMPLOYEE`
 - **Domain services** own business rules (payroll formula, leave review, overtime validation)
 - **Frontend** talks only to `/api/*` endpoints; no business logic hardcoded in UI
+
+## Deployment
+
+The application is containerized using Docker.
+
+Docker Compose manages:
+
+- Angular frontend container
+- Nginx gateway container
+- Spring Boot backend container
+- MySQL database container
+
+The deployed application is accessible using the live URL mentioned above.
 
 ## Database Schema & Relationships
 
